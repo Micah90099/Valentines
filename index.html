@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Valentine??? </title>
+    <link rel="shortcut icon" href="./heart.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: "Rubik", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 500;
+            font-style: normal;
+            user-select: none;
+        }
+
+        button:active,
+        input:focus {
+            outline: none;
+        }
+
+        button:hover {
+            cursor: pointer
+        }
+
+        html,
+        body {
+            --btn-width: min(12%, 125px);
+            --shadow: 0px 0px 10px rgb(0, 0, 0);
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+            background: #511527;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #no {
+            position: absolute;
+            left: var(--left);
+            top: var(--top);
+            background: rgb(255, 43, 6);
+        }
+
+        #main {
+            width: 60%;
+            height: 40%;
+            background: pink;
+            display: grid;
+            place-content: center;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            position: relative;
+            top: -12vh;
+        }
+
+        button {
+            width: var(--btn-width);
+            height: 30px;
+            border: none;
+            box-shadow: var(--shadow);
+            border-radius: 4px;
+        }
+
+        #yes {
+            position: absolute;
+            left: 35%;
+            top: 50%;
+            background: green;
+        }
+
+        button:hover {
+            filter: brightness(120%);
+        }
+
+        .heart {
+            position: absolute;
+            top: -50px;
+            width: 50px;
+            height: 50px;
+            transform-origin: bottom;
+            animation: wiggle 3s ease infinite,
+                        move 20s linear forwards;
+        }
+
+        @keyframes wiggle {
+            0% {
+                transform: rotate(-30deg);
+            }
+            50% {
+                transform: rotate(30deg);
+            }
+            100% {
+                transform: rotate(-30deg);
+            }
+        }
+        
+        @keyframes move {
+            0% {
+                top: -50px;
+            }
+            100% {
+                top: 110vh;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main">
+        <h1> Will you be my valentine?? </h1>
+
+        <button id="yes"> Yes </button>
+        <button id="no"> No </button>
+    </div>
+
+    <script>
+        const noElement = document.querySelector("#no");
+        const style = document.head.appendChild(document.createElement("style"));
+        const difference = 3;
+
+        function changeStyle(left = `calc(65% - var(--btn-width))`, top = `50%`) {
+            if (!("" + left).startsWith("calc")) {
+                left += "px";
+                top += "px";
+            }
+            style.innerHTML = `body {
+                --left: ${left};
+                --top: ${top};
+            }`;
+        }
+
+        changeStyle();
+        // console.log(noTop)
+        // console.log(noBottom)
+
+        function hover(e) {
+            const boundingRect = noElement.getBoundingClientRect();
+            let direction = ["l", "r", "t", "b", "lt", "lb", "rt", "rb"][~~(Math.random() * 8)];
+            let redo = true;
+
+            while (redo) {
+                switch (direction) {
+                    case "l":
+                        if (e.clientX - boundingRect.width - difference <= 0) {
+                            direction = ["r", "t", "b", "lt", "lb", "rt", "rb"][~~(Math.random() * 7)];
+                            break;
+                        }
+                        changeStyle(e.clientX - boundingRect.width - difference, boundingRect.top);
+                        redo = false;
+                        break;
+                    case "r":
+                        if (e.clientX + difference + boundingRect.width >= window.width) {
+                            direction = ["l", "t", "b", "lt", "lb", "rt", "rb"][~~(Math.random() * 7)];
+                            break;
+                        }
+                        changeStyle(e.clientX + difference, boundingRect.top);
+                        redo = false;
+                        break;
+                    case "t":
+                        if (e.clientY - boundingRect.height - difference <= 0) {
+                            direction = ["l", "r", "b", "lt", "lb", "rt", "rb"][~~(Math.random() * 7)];
+                            break;
+                        }
+                        changeStyle(boundingRect.left, e.clientY - boundingRect.height - difference);
+                        redo = false;
+                        break;
+                    case "b":
+                        if (e.clientY + difference >= window.height + boundingRect.height) {
+                            direction = ["l", "r", "t", "lt", "lb", "rt", "rb"][~~(Math.random() * 7)];
+                            break;
+                        }
+                        changeStyle(boundingRect.left, e.clientY + difference);
+                        redo = false;
+                        break;
+                    case "lt":
+                        if (e.clientX - boundingRect.width - difference <= 0 || e.clientY - boundingRect.height - difference <= 0) {
+                            direction = ["l", "r", "t", "b", "lb", "rt", "rb"][~~(Math.random() * 7)];
+                            break;
+                        }
+                        changeStyle(e.clientX - boundingRect.width - difference, e.clientY - boundingRect.height - difference);
+                        redo = false;
+                        break;
+                    case "lb":
+                        if (e.clientX - boundingRect.width - difference <= 0 || e.clientY + difference >= window.height + boundingRect.height) {
+                            direction = ["l", "r", "t", "b", "lt", "rt", "rb"][~~(Math.random() * 7)];
+                            break;
+                        }
+                        changeStyle(e.clientX - boundingRect.width - difference, e.clientY + difference);
+                        redo = false;
+                        break;
+                    case "rt":
+                        if (e.clientX + difference + boundingRect.width >= window.width || e.clientY - boundingRect.height - difference <= 0) {
+                            direction = ["l", "r", "t", "b", "lt", "lb", "rb"][~~(Math.random() * 7)];
+                            break; f
+                        }
+                        changeStyle(e.clientX + difference, e.clientY - boundingRect.height - difference);
+                        redo = false;
+                        break;
+                    case "rb":
+                        if (e.clientX + difference + boundingRect.width >= window.width || e.clientY + difference >= window.height + boundingRect.height) {
+                            direction = ["l", "r", "t", "b", "lt", "lb", "rt"][~~(Math.random() * 7)];
+                            break;
+                        }
+                        changeStyle(e.clientX + difference, e.clientY + difference);
+                        redo = false;
+                        break;
+                }
+            }
+        }
+
+        document.addEventListener("mousemove", e => {
+            const hoveredElement = document.elementFromPoint(event.clientX, e.clientY);
+
+            if (!(hoveredElement && hoveredElement.matches('#no'))) return;
+            hover(e);
+        })
+
+        noElement.addEventListener("click", e => {
+            e.preventDefault();
+            alert("damn")
+            hover(e);
+        })
+
+        document.querySelector("#yes").addEventListener("click", e => {
+            for(let i = 0; i < 100; i++) {
+                const delay = (Math.random()*10);
+                document.body.innerHTML+=`<img src="./heart.png" class="heart" style="animation-delay: ${delay}s; left: ${~~(Math.random()*100)}%;"></img>`;
+            }
+
+            setTimeout(() => {
+                for(let i of Array.from(document.querySelectorAll(".heart"))) {
+                    document.body.removeChild(i);
+                }
+            },30000)
+        })
+
+        noElement.addEventListener("mouseover", hover)
+    </script>
+</body>
+
+</html>
